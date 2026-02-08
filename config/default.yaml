@@ -1,0 +1,52 @@
+# Regression Model Evaluation Configuration
+# ------------------------------------------
+
+# Data settings
+data:
+  dataset: "bikeshare"          # Built-in Yellowbrick dataset
+  test_size: 0.2                # Fraction reserved for testing
+  random_state: 42
+
+# Model to evaluate
+model:
+  type: "LinearRegression"      # Options: LinearRegression, Ridge, Lasso, ElasticNet, RidgeCV, LassoCV
+  params: {}                    # Model-specific hyperparameters
+
+# Visualizations to run (set false to skip)
+visualizations:
+  residuals_plot: true
+  prediction_error: true
+  alpha_selection: false        # Only for regularized CV models (RidgeCV, LassoCV, ElasticNetCV)
+  cooks_distance: true
+
+# Residuals plot options
+residuals_plot:
+  hist: true                    # Show histogram of residuals
+  qqplot: false                 # Show Q-Q plot
+  train_color: "b"
+  test_color: "g"
+  train_alpha: 0.75
+  test_alpha: 0.75
+
+# Prediction error options
+prediction_error:
+  shared_limits: true           # Enforce same axis limits for actual vs predicted
+  bestfit: true                 # Draw best-fit line
+  identity: true                # Draw y=x identity line
+  alpha: 0.75
+
+# Alpha selection options (only used with CV models)
+alpha_selection:
+  alphas: null                  # null = use model defaults; or list of alpha values
+
+# Cook's distance options
+cooks_distance:
+  draw_threshold: true          # Draw the 4/n significance line
+
+# Output settings
+output:
+  save_plots: true
+  output_dir: "outputs"
+  format: "png"                 # png, pdf, svg
+  dpi: 150
+  show_plots: false             # Display plots interactively (requires GUI)
